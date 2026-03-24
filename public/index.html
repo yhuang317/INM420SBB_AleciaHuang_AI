@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Persona Layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-top: #11284a;
+      --bg-bottom: #031432;
+      --accent: #ef9c21;
+      --text: #f4f4f4;
+      --muted: rgba(255, 255, 255, 0.82);
+      --line: rgba(255, 255, 255, 0.38);
+      --lime: #b8d83d;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #d9d9d9;
+      display: grid;
+      place-items: center;
+      font-family: "Poppins", sans-serif;
+      padding: 24px;
+    }
+
+    .persona-card {
+      width: min(1400px, 100%);
+      min-height: 980px;
+      display: grid;
+      grid-template-columns: 38% 62%;
+      background: var(--bg-bottom);
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .left-panel {
+      position: relative;
+      min-height: 980px;
+      background: url("persona.jpg") center center / cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      isolation: isolate;
+    }
+
+    .left-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.62) 8%,
+        rgba(0, 0, 0, 0.18) 38%,
+        rgba(0, 0, 0, 0.06) 65%,
+        rgba(0, 0, 0, 0.05) 100%
+      );
+      z-index: -1;
+    }
+
+    .hero-text {
+      width: 100%;
+      text-align: center;
+      color: white;
+      padding: 0 30px 48px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(3.5rem, 6vw, 5rem);
+      line-height: 0.95;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      line-height: 1.45;
+      font-style: italic;
+      font-weight: 300;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .right-panel {
+      color: var(--text);
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .top-section {
+      background: var(--bg-top);
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 52px;
+      padding: 56px 54px 58px;
+    }
+
+    .bottom-section {
+      background: var(--bg-bottom);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      padding: 54px;
+      align-content: start;
+    }
+
+    .section-title {
+      color: var(--accent);
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .about p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 420px;
+    }
+
+    .facts {
+      padding-top: 8px;
+    }
+
+    .fact-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 6px 0 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .fact-row .label {
+      font-style: italic;
+      text-transform: uppercase;
+    }
+
+    .fact-row .value {
+      font-size: 0.98rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    .column-group {
+      display: grid;
+      gap: 48px;
+      align-content: start;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 18px;
+    }
+
+    li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    @media (max-width: 1100px) {
+      .persona-card {
+        grid-template-columns: 1fr;
+      }
+
+      .left-panel {
+        min-height: 760px;
+      }
+
+      .right-panel {
+        grid-template-rows: auto auto;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .top-section,
+      .bottom-section {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding: 36px 28px;
+      }
+
+      .left-panel {
+        min-height: 620px;
+      }
+
+      .hero-text h1 {
+        font-size: 3.6rem;
+      }
+
+      .hero-text p {
+        font-size: 1.05rem;
+      }
+
+      .fact-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="persona-card">
+    <section class="left-panel">
+      <div class="hero-text">
+        <h1>Sarah</h1>
+        <p>I want to learn what supports are available for my parent.</p>
+      </div>
+    </section>
+
+    <section class="right-panel">
+      <div class="top-section">
+        <div class="about">
+          <h2 class="section-title">About</h2>
+          <p>
+            I am a writer at a marketing firm. My mother was recently diagnosed
+            with lung cancer. I would like to help her to navigate the healthcare
+            system and manage her cancer diagnosis.
+          </p>
+        </div>
+
+        <div class="facts">
+          <div class="fact-row">
+            <span class="label">Age</span>
+            <span class="value">28</span>
+          </div>
+          <div class="fact-row">
+            <span class="label">Occupation</span>
+            <span class="value">Copywriter</span>
+          </div>
+          <div class="fact-row">
+            <span class="label">Location</span>
+            <span class="value">Vancouver, BC</span>
+          </div>
+          <div class="fact-row">
+            <span class="label">Computer Literacy</span>
+            <div class="dots" aria-label="Computer literacy 5 out of 5">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-section">
+        <div class="column-group">
+          <div>
+            <h2 class="section-title">Tasks</h2>
+            <ul>
+              <li>I want to learn what supports are available for my parent.</li>
+              <li>I want to know what advice I can give my parent.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="section-title">Influences</h2>
+            <ul>
+              <li>My mom who has cancer.</li>
+              <li>Stigma. I feel like my loved one is being treated as second-class.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="column-group">
+          <div>
+            <h2 class="section-title">Feelings</h2>
+            <ul>
+              <li>Protective.</li>
+              <li>Powerless due to the “bystander effect”.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="section-title">Pain Points</h2>
+            <ul>
+              <li>Ambiguity around the question of how long my mom will live.</li>
+              <li>Information overload on the website.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="section-title">Goals</h2>
+            <ul>
+              <li>To learn how long my mom will live.</li>
+              <li>To protect and support my mom.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
